@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO · AEO · GEO 쉽게 알기 — 검색창에서 AI 답변까지</title>
+<style>
+:root{--seo:#1f4fd8;--seo-bg:#eaf0ff;--aeo:#0b7a68;--aeo-bg:#e2f5f0;--geo:#6a3cd4;--geo-bg:#efeaff;--ink:#1d2330;--sub:#5b6475;--line:#e3e7ef;--bg:#f3f5f9;--warn:#c25b00;--warn-bg:#fff3e0;--ok:#1b7f3b;--ok-bg:#e6f6ea;--bad:#c62828;--bad-bg:#ffecea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif;word-break:keep-all}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 18px 60px}
+header.top{background:#fff;border-radius:18px;padding:26px 28px 22px;box-shadow:0 1px 3px rgba(20,30,60,.06)}
+.brand{font-size:13px;color:var(--sub)}
+h1{margin:6px 0 10px;font-size:28px;line-height:1.35}
+h1 .s{color:var(--seo)}h1 .a{color:var(--aeo)}h1 .g{color:var(--geo)}
+.lead{margin:0;color:#3b4252;max-width:760px}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(243,245,249,.96);padding:12px 0 10px;margin:0 0 6px;display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab[data-goto=seo].on{background:var(--seo);border-color:var(--seo)}
+.tab[data-goto=aeo].on{background:var(--aeo);border-color:var(--aeo)}
+.tab[data-goto=geo].on{background:var(--geo);border-color:var(--geo)}
+.card{background:#fff;border-radius:16px;padding:22px 24px;margin:0 0 16px;box-shadow:0 1px 3px rgba(20,30,60,.06)}
+.card>h2{margin:0 0 12px;font-size:21px;line-height:1.4;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:0 0 10px}
+.sub{color:var(--sub);font-size:14px}
+.lv{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:#eef1f6;color:#4a5263}
+.lv.base{background:var(--ok-bg);color:var(--ok)}
+.lv.deep{background:#1d2330;color:#ffd56b}
+.lv.mock{background:#fff7d6;color:#8a6200}
+.t-seo{color:var(--seo)}.t-aeo{color:var(--aeo)}.t-geo{color:var(--geo)}
+/* 개요 카드 3개 */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tcard{background:#fff;border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(20,30,60,.06);border-top:5px solid var(--seo);display:flex;flex-direction:column}
+.tcard.aeo{border-top-color:var(--aeo)}.tcard.geo{border-top-color:var(--geo)}
+.tcard .nm{font-size:30px;font-weight:800;line-height:1}
+.tcard .full{font-size:12px;color:var(--sub);margin:4px 0 2px}
+.tcard .kr{font-size:14px;font-weight:700;margin:0 0 10px}
+.tcard .def{font-size:16px;font-weight:700;margin:0 0 12px;line-height:1.5}
+.kv{font-size:14px;margin:0 0 6px}.kv span{display:inline-block;min-width:64px;color:var(--sub)}
+.go{margin-top:auto;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--seo);cursor:pointer;text-align:center}
+.go.aeo{background:var(--aeo)}.go.geo{background:var(--geo)}.go.ink{background:var(--ink)}
+.go.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+/* 미니 목업 */
+.mini{background:#f7f8fb;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0 14px;font-size:12px;line-height:1.45;min-height:118px}
+.mini .q{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin:0 0 8px;color:#3b4252}
+.mini .ln{height:7px;border-radius:4px;background:#dfe3ea;margin:5px 0}
+.mini .hit{background:#fff;border:2px solid var(--seo);border-radius:8px;padding:6px 8px;margin:0 0 6px}
+.mini .hit b{color:var(--seo);display:block}
+.mini .ans{background:#fff;border:2px solid var(--aeo);border-radius:8px;padding:6px 8px}
+.mini .ans b{color:var(--aeo)}
+.mini .me{background:#e9ecf2;border-radius:10px 10px 2px 10px;padding:5px 8px;margin:0 0 6px 30px}
+.mini .ai{background:#fff;border:2px solid var(--geo);border-radius:10px 10px 10px 2px;padding:6px 8px}
+.mini .ai i{font-style:normal;display:inline-block;background:var(--geo-bg);color:var(--geo);border-radius:4px;padding:0 5px;font-size:11px;font-weight:700}
+/* 표 */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:6px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#f5f7fb;color:#4a5263;text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #edf0f5;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.rowh{font-weight:700;background:#fafbfd;white-space:nowrap}
+.cmp thead th{color:#fff;font-size:17px;text-align:center;padding:12px}
+.cmp thead th:first-child{background:#f5f7fb}
+.cmp thead th.s{background:var(--seo)}.cmp thead th.a{background:var(--aeo)}.cmp thead th.g{background:var(--geo)}
+.cmp td:nth-child(2){background:#f6f8ff}.cmp td:nth-child(3){background:#f1fbf8}.cmp td:nth-child(4){background:#f8f5ff}
+.cmp td{font-size:15px}
+/* 관계 그림 */
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 0}
+.rel .p{border-radius:12px 12px 0 0;padding:14px 10px;text-align:center;font-weight:700;color:#fff}
+.rel .p small{display:block;font-weight:400;font-size:13px;opacity:.92}
+.rel .p.s{background:var(--seo)}.rel .p.a{background:var(--aeo)}.rel .p.g{background:var(--geo)}
+.base{background:#1d2330;color:#fff;border-radius:0 0 12px 12px;text-align:center;padding:14px;font-weight:700;margin:0}
+.base small{display:block;color:#ffd56b;font-weight:400;font-size:13px}
+/* 안내 상자 */
+.note{background:#f7f8fb;border-left:4px solid #c5ccda;border-radius:6px;padding:10px 14px;font-size:15px;margin:10px 0}
+.note.warn{background:var(--warn-bg);border-left-color:var(--warn)}
+.note.ok{background:var(--ok-bg);border-left-color:var(--ok)}
+.note.key{background:#fffbea;border-left-color:#e0b400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.box h3{margin:0 0 8px}
+.box.pro{background:#f5f8ff;border-color:#d6e0fb}
+.box.me{background:#fffaf0;border-color:#f3e3b8}
+ul.dots{margin:0 0 8px;padding-left:20px}ul.dots li{margin:0 0 5px}
+ol.steps{margin:0 0 8px;padding-left:22px}ol.steps li{margin:0 0 6px}
+.path{display:inline-block;background:#1d2330;color:#fff;border-radius:7px;padding:3px 10px;font-size:13px;margin:4px 0 2px}
+.path b{color:#ffd56b}
+/* 체크리스트 */
+.check{list-style:none;margin:0;padding:0}
+.check li{border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px 44px;margin:0 0 8px;position:relative;background:#fff}
+.check li::before{content:"☐";position:absolute;left:14px;top:10px;font-size:20px;color:#9aa3b5}
+.check li>b{display:block}
+.check li .sub{display:block;margin-top:2px}
+/* 단계 그림 */
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:8px 0 12px}
+.flow .st{flex:1 1 150px;background:#f7f8fb;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;position:relative}
+.flow .st b{display:block;font-size:15px;margin:2px 0}
+.flow .st .n{display:inline-flex;width:24px;height:24px;border-radius:50%;color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--ink)}
+.flow.s .n{background:var(--seo)}.flow.a .n{background:var(--aeo)}.flow.g .n{background:var(--geo)}
+.flow .st.hl{border:2px solid var(--warn);background:var(--warn-bg)}
+/* 심화 */
+details.deep{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;background:#fff}
+details.deep>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:8px;align-items:center}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::after{content:"＋";margin-left:auto;color:var(--sub)}
+details.deep[open]>summary::after{content:"－"}
+details.deep>div{padding:0 16px 14px;font-size:15px}
+.deepbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.btn-s{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+code,pre{font-family:Consolas,'D2Coding',monospace}
+code{background:#f1f3f7;border-radius:4px;padding:1px 5px;font-size:13px}
+pre.code{background:#1d2330;color:#e6e9ef;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.55;overflow-x:auto;margin:6px 0 10px;white-space:pre-wrap}
+/* 목업 공통 */
+.mock{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;margin:8px 0 12px}
+.mock-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#f5f7fb;border-bottom:1px solid var(--line);padding:8px 12px;font-size:13px;color:var(--sub)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--sub)}
+.seg button.on{background:var(--ink);color:#fff;font-weight:700}
+.mock-body{padding:16px}
+.sbar{border:1px solid #cfd5df;border-radius:999px;padding:8px 16px;margin:0 0 14px;font-size:15px;max-width:520px}
+.r{margin:0 0 14px;max-width:620px;position:relative}
+.r .u{font-size:13px;color:#4d5566}
+.r .t{font-size:18px;color:#1a0dab;line-height:1.4}
+.r .d{font-size:14px;color:#4d5566}
+.r.dim{opacity:.45}
+.mk{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--warn);color:#fff;font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:4px;vertical-align:1px}
+.legend{font-size:14px;background:#fffaf0;border:1px solid #f3e3b8;border-radius:10px;padding:10px 12px}
+.legend div{margin:0 0 4px}
+[data-view=before] .v-after,[data-view=after] .v-before{display:none}
+[data-view=human] .v-ai,[data-view=ai] .v-human{display:none}
+.ansbox{border:2px solid var(--aeo);border-radius:12px;padding:14px 16px;max-width:620px;margin:0 0 14px;background:#fbfffe}
+.ansbox .big{font-size:17px;font-weight:700;margin:0 0 6px}
+.ansbox .src{font-size:13px;color:var(--sub);border-top:1px dashed #cfe3dd;padding-top:8px;margin-top:8px}
+.chat{max-width:680px}
+.bub-me{background:#e9ecf2;border-radius:16px 16px 4px 16px;padding:10px 14px;margin:0 0 12px auto;max-width:80%;width:fit-content}
+.bub-ai{border:2px solid var(--geo);border-radius:16px 16px 16px 4px;padding:14px 16px;background:#fdfcff}
+.bub-ai ol{margin:6px 0 8px;padding-left:20px}.bub-ai li{margin:0 0 8px}
+.cite{display:inline-block;background:var(--geo-bg);color:var(--geo);border-radius:5px;padding:0 6px;font-size:12px;font-weight:700;vertical-align:1px}
+.srcs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.srcs span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff;color:#4d5566}
+.srcs span.me{border-color:var(--geo);color:var(--geo);font-weight:700}
+.hlw{background:#fff1a8;border-radius:3px;padding:0 2px}
+/* 좋은/아쉬운 예 */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ba>div{border-radius:12px;padding:12px 14px;font-size:15px}
+.ba .bad{background:var(--bad-bg)}.ba .good{background:var(--ok-bg)}
+.ba .tag{font-size:12px;font-weight:700;display:block;margin:0 0 4px}
+.ba .bad .tag{color:var(--bad)}.ba .good .tag{color:var(--ok)}
+/* 상세페이지 비교 */
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.phone{border:10px solid #1d2330;border-radius:28px;background:#fff;overflow:hidden;max-width:380px;margin:0 auto;width:100%}
+.phone .bar{background:#f5f7fb;font-size:12px;color:var(--sub);padding:6px 12px;border-bottom:1px solid var(--line)}
+.phone .scr{height:560px;overflow-y:auto}
+.phone img{display:block;width:100%;height:auto}
+.ptitle{text-align:center;font-weight:800;margin:0 0 8px;font-size:16px}
+.ptitle small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+.bpage{padding:14px 16px;font-size:14px;line-height:1.6;color:#3b2a1a}
+.bpage h4{font-size:15px;margin:14px 0 6px}
+.bpage .h{font-size:22px;font-weight:800;margin:4px 0 0;line-height:1.3}
+.bpage .chips span{display:inline-block;background:#e0574a;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin:6px 4px 0 0}
+.bpage .chips span.w{background:#fff;color:#3b2a1a;border:1px solid #d9c9b6}
+.bpage table{font-size:13px}.bpage td,.bpage th{padding:6px 8px}
+.bpage ol{padding-left:20px;margin:0}
+.bpage .qa{background:#f8f4ee;border-radius:8px;padding:8px 10px;margin:0 0 6px}
+.aiview{padding:14px;font-size:13px}
+.aiview .empty{background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:14px;text-align:center;font-weight:700;font-size:15px;margin:10px 0}
+.aiview .got{background:var(--ok-bg);border-radius:10px;padding:10px 12px;margin:0 0 8px}
+.aiview .got b{color:var(--ok)}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0 0}
+.score .sc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.score .sc .n{font-size:40px;font-weight:800;line-height:1.2}
+.score .sc .trk{height:14px;background:#eef1f6;border-radius:999px;overflow:hidden;margin:4px 0 8px}
+.score .sc .trk i{display:block;height:100%;border-radius:999px;background:var(--ok)}
+.score .sc.a{background:#fffafa;border-color:#f3c9c5}.score .sc.b{background:#f7fcf8;border-color:#bfe5c9}
+.score .sc.a .n{color:var(--bad)}.score .sc.b .n{color:var(--ok)}
+.score ul{list-style:none;padding:0;margin:6px 0 0}.score li{margin:0 0 3px}
+/* PSD 그림 */
+.psd{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:10px 0}
+.psd .blk{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;background:#fff;height:100%}
+.psd .blk b{display:block;margin:0 0 6px}
+.psd .layer{border-radius:6px;padding:4px 8px;margin:0 0 4px;font-size:13px}
+.psd .layer.img{background:#e9ecf2}.psd .layer.txt{background:#fff1a8}
+.psd .arr{font-size:22px;color:var(--sub)}
+/* ── 한눈에 보이게 (v1.1) ── */
+.mark{background:linear-gradient(transparent 58%,#ffe58a 58%);padding:0 2px}
+header.hero{background:linear-gradient(135deg,#1d2330 0%,#2b3760 100%);color:#fff;border-radius:20px;padding:28px 28px 24px;box-shadow:0 4px 18px rgba(20,30,60,.18)}
+header.hero .brand{color:#aeb8cf}
+header.hero h1{font-size:32px;margin:8px 0 10px}
+header.hero h1 .s{color:#9bb8ff}header.hero h1 .a{color:#6fe0c8}header.hero h1 .g{color:#c7adff}
+header.hero .lead{color:#dfe4ef}
+header.hero .lead b{color:#fff}
+.jcap{font-size:14px;color:#c9d1e3;margin:20px 0 8px;font-weight:700}
+.hero.compact{padding:14px 24px}
+.hero.compact .lead,.hero.compact .jcap,.hero.compact .journey,.hero.compact .keyline{display:none}
+.hero.compact h1{font-size:21px;margin:2px 0 0}.hero.compact h1 br{display:none}
+.journey{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;gap:6px;align-items:stretch}
+.jstep{background:#fff;color:var(--ink);border-radius:14px;padding:14px 12px 12px;border-top:6px solid var(--seo);text-align:center}
+.jstep.a{border-top-color:var(--aeo)}.jstep.g{border-top-color:var(--geo)}
+.jstep .ic{font-size:34px;line-height:1}
+.jstep .jt{font-size:24px;font-weight:800;margin:6px 0 2px;line-height:1.2}
+.jstep .jk{font-size:13px;color:var(--sub);margin:0 0 8px}
+.jstep.s .jt{color:var(--seo)}.jstep.a .jt{color:var(--aeo)}.jstep.g .jt{color:var(--geo)}
+.jstep .bub{background:#f1f3f7;border-radius:999px;padding:5px 12px;font-size:14px;margin:0 0 10px;display:inline-block}
+.jstep .goal{font-size:17px;font-weight:800;border-radius:10px;padding:6px 8px}
+.jstep.s .goal{background:var(--seo-bg);color:var(--seo)}.jstep.a .goal{background:var(--aeo-bg);color:var(--aeo)}.jstep.g .goal{background:var(--geo-bg);color:var(--geo)}
+.jarr{display:flex;align-items:center;justify-content:center;font-size:24px;color:#aeb8cf}
+.keyline{margin:16px 0 0;background:#ffe58a;color:#1d2330;border-radius:12px;padding:12px 16px;font-size:17px;text-align:center;line-height:1.5}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;background:#fff;border-radius:16px;padding:22px 24px;margin:16px 0;box-shadow:0 1px 3px rgba(20,30,60,.06);border-left:6px solid #e0b400}
+.stat .big{font-size:22px;font-weight:800;line-height:1.45;margin:0 0 8px}
+.hbar{display:grid;grid-template-columns:118px 1fr 44px;gap:10px;align-items:center;margin:0 0 10px;font-size:14px;font-weight:700}
+.hbar .track{height:20px;background:#eef1f6;border-radius:999px;overflow:hidden}
+.hbar .track i{display:block;height:100%;border-radius:999px;background:var(--ok)}
+.hbar .num{font-size:20px;text-align:right}
+.hbar .num.bad{color:var(--bad)}.hbar .num.good{color:var(--ok)}
+.sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 12px}
+.sum3>div{border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;background:#f7f8fb}
+#p-seo .sum3>div{background:var(--seo-bg)}#p-aeo .sum3>div{background:var(--aeo-bg)}#p-geo .sum3>div{background:var(--geo-bg)}
+.sum3 .si{font-size:24px;display:block;line-height:1;margin:0 0 6px}
+.sum3 small{display:block;font-size:13px;color:var(--sub);font-weight:700;margin:0 0 2px}
+.jump{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.jump>span{font-size:13px;color:var(--sub);font-weight:700;margin-right:2px}
+.jump button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.jump button:hover{background:#f5f7fb}
+.card,.stat{scroll-margin-top:72px}
+.check li{cursor:pointer;transition:background .15s,border-color .15s}
+.check li:hover{border-color:#c5ccda}
+.check li.done{background:var(--ok-bg);border-color:#bfe5c9}
+.check li.done::before{content:"✅";font-size:18px;top:11px}
+.pri{display:inline-block;font-size:12px;font-weight:700;background:#fff1a8;color:#7a5a00;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--sub);margin:0 0 12px}
+.prog .ptrack{flex:1 1 160px;max-width:280px;height:10px;background:#eef1f6;border-radius:999px;overflow:hidden}
+.prog .ptrack i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.prog b{color:var(--ink);font-size:16px}
+.tcard .nm .ic{font-size:26px;margin-right:4px;vertical-align:2px}
+.tcard .goal{display:inline-block;font-size:15px;font-weight:800;border-radius:8px;padding:3px 10px;margin:0 0 10px;background:var(--seo-bg);color:var(--seo)}
+.tcard.aeo .goal{background:var(--aeo-bg);color:var(--aeo)}.tcard.geo .goal{background:var(--geo-bg);color:var(--geo)}
+#p-faq summary::before{content:"Q";display:inline-flex;flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:14px}
+footer{font-size:13px;color:var(--sub);padding:6px 4px;line-height:1.7}
+footer a{color:var(--sub)}
+@media (max-width:820px){
+ .trio,.rel,.two,.ba,.phones,.score,.sum3,.stat{grid-template-columns:1fr}
+ .journey{grid-template-columns:repeat(3,1fr);gap:6px}.jarr,.jstep .jk,.jstep .bub{display:none}
+ .jstep{padding:10px 5px 8px;border-top-width:5px}.jstep .ic{font-size:24px}.jstep .jt{font-size:18px;margin:4px 0 6px}.jstep .goal{font-size:13px;padding:5px 3px;line-height:1.35}
+ .keyline{font-size:15px;padding:10px 12px}
+ header.hero{padding:22px 18px 18px}header.hero h1{font-size:25px}
+ .stat{padding:18px 16px}.stat .big{font-size:19px}
+ .hbar{grid-template-columns:100px 1fr 40px}
+ .psd{grid-template-columns:1fr}.psd .arr{transform:rotate(90deg);text-align:center}
+ h1{font-size:23px}.card{padding:18px 16px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+ .tab{flex:none;padding:7px 13px;font-size:14px}
+}
+@media print{
+ body{background:#fff}.tabs,.go,.seg,.btn-s,.jump{display:none!important}
+ .hero.compact .lead,.hero.compact .jcap,.hero.compact .keyline{display:block!important}.hero.compact .journey{display:grid!important}.hero.compact h1 br{display:inline!important}
+ header.hero{background:#fff;color:var(--ink);border:1px solid var(--line)}header.hero .lead,header.hero .brand,.jcap{color:#3b4252}header.hero .lead b{color:var(--ink)}
+ .panel{display:block!important}.panel[hidden]{display:block!important}
+ details.deep{break-inside:avoid}details.deep>div{display:block}
+ .card,.tcard,header.top{box-shadow:none;border:1px solid var(--line)}
+ .phone .scr{height:auto;overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+ <div class="brand">카페24 PRO 쇼핑몰 운영 가이드 · 2026년 12월</div>
+ <h1>검색창에서 AI 답변까지 <br><span class="s">SEO</span> · <span class="a">AEO</span> · <span class="g">GEO</span> 쉽게 알기</h1>
+ <p class="lead">손님이 상품을 찾는 방법이 바뀌고 있어요. 검색창에 단어를 넣던 손님이 이제는 AI에게 <b>"추천해 줘"</b>라고 물어요. 세 가지 말이 무엇이 다른지, 쇼핑몰에서는 무엇을 하면 되는지 한 장에 정리했어요.</p>
+ <div class="jcap">손님이 상품을 찾는 방식이 이렇게 넓어지고 있어요</div>
+ <div class="journey">
+  <div class="jstep s"><div class="ic">🔍</div><div class="jt">SEO</div><div class="jk">검색엔진 최적화</div><div class="bub">단어로 검색 "저당 단백질 쉐이크"</div><div class="goal">검색 결과에 보이게</div></div>
+  <div class="jarr">→</div>
+  <div class="jstep a"><div class="ic">💬</div><div class="jt">AEO</div><div class="jk">답변 엔진 최적화</div><div class="bub">문장으로 질문 "한 통에 몇 번 먹어요?"</div><div class="goal">질문의 답이 되게</div></div>
+  <div class="jarr">→</div>
+  <div class="jstep g"><div class="ic">🤖</div><div class="jt">GEO</div><div class="jk">생성형 엔진 최적화</div><div class="bub">AI에게 부탁 "당 적은 쉐이크 추천해 줘"</div><div class="goal">AI 답변에 추천·인용되게</div></div>
+ </div>
+ <div class="keyline">🔑 셋 모두 같은 것을 읽어요 → <b>쇼핑몰에 '글'로 적힌 정확한 정보</b></div>
+</header>
+
+<nav class="tabs" role="tablist">
+ <button class="tab on" data-goto="home" role="tab">📋 한눈에 보기</button>
+ <button class="tab" data-goto="seo" role="tab">🔍 SEO</button>
+ <button class="tab" data-goto="aeo" role="tab">💬 AEO</button>
+ <button class="tab" data-goto="geo" role="tab">🤖 GEO</button>
+ <button class="tab" data-goto="mock" role="tab">📱 상세페이지 예시</button>
+ <button class="tab" data-goto="faq" role="tab">❓ 자주 묻는 질문</button>
+</nav>
+
+<!-- ═════════════ 한눈에 보기 ═════════════ -->
+<main>
+<section class="panel" id="p-home">
+
+ <div class="trio">
+  <div class="tcard">
+   <div class="nm t-seo"><span class="ic">🔍</span>SEO</div>
+   <div class="full">Search Engine Optimization</div>
+   <div class="kr">검색엔진 최적화</div>
+   <div><span class="goal">👀 보이게</span></div>
+   <p class="def">구글·네이버 검색 결과에 우리 상품이 <span class="mark">잘 보이게</span> 하는 일</p>
+   <div class="kv"><span>손님은</span>검색창에 <b>"저당 단백질 쉐이크"</b></div>
+   <div class="kv"><span>보이는 곳</span>검색 결과 목록(링크)</div>
+   <div class="kv"><span>목표</span>눌러서 들어오게</div>
+   <div class="mini" aria-hidden="true">
+    <div class="q">🔍 저당 단백질 쉐이크</div>
+    <div class="hit"><b>저당 단백질 쉐이크 초코 | 예시몰</b>당류 2g, 단백질 25g …</div>
+    <div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div>
+   </div>
+   <button class="go" data-goto="seo">SEO 상세보기 →</button>
+  </div>
+
+  <div class="tcard aeo">
+   <div class="nm t-aeo"><span class="ic">💬</span>AEO</div>
+   <div class="full">Answer Engine Optimization</div>
+   <div class="kr">답변 엔진 최적화</div>
+   <div><span class="goal">✅ 답이 되게</span></div>
+   <p class="def">손님의 질문에 우리 쇼핑몰 정보가 <span class="mark">답으로 쓰이게</span> 하는 일</p>
+   <div class="kv"><span>손님은</span><b>"단백질 쉐이크 한 통으로 몇 번 먹어요?"</b></div>
+   <div class="kv"><span>보이는 곳</span>검색 결과 위 답 상자, AI의 짧은 답</div>
+   <div class="kv"><span>목표</span>답으로 뽑히게</div>
+   <div class="mini" aria-hidden="true">
+    <div class="q">💬 한 통으로 몇 번 먹어요?</div>
+    <div class="ans"><b>25번</b> 드실 수 있어요. 1회 30g씩 …<br><span style="color:#5b6475">출처: 예시몰 · 자주 묻는 질문</span></div>
+   </div>
+   <button class="go aeo" data-goto="aeo">AEO 상세보기 →</button>
+  </div>
+
+  <div class="tcard geo">
+   <div class="nm t-geo"><span class="ic">🤖</span>GEO</div>
+   <div class="full">Generative Engine Optimization</div>
+   <div class="kr">생성형 엔진 최적화</div>
+   <div><span class="goal">⭐ 추천되게</span></div>
+   <p class="def">AI가 답을 만들 때 우리 상품을 <span class="mark">소개·추천하고 출처로 연결</span>하게 하는 일</p>
+   <div class="kv"><span>손님은</span><b>"당 적은 단백질 쉐이크 추천해 줘"</b></div>
+   <div class="kv"><span>보이는 곳</span>챗GPT·제미나이 같은 AI의 답변 속</div>
+   <div class="kv"><span>목표</span>추천에 들어가고 출처로 걸리게</div>
+   <div class="mini" aria-hidden="true">
+    <div class="me">당 적은 쉐이크 추천해 줘</div>
+    <div class="ai">1. <b>예시몰 저당 단백질 쉐이크</b> — 당류 2g, 단백질 25g <i>출처</i></div>
+   </div>
+   <button class="go geo" data-goto="geo">GEO 상세보기 →</button>
+  </div>
+ </div>
+
+ <div class="stat">
+  <div>
+   <div class="big">🔑 검색엔진도 AI도<br>결국 페이지의 <span class="mark">'글'</span>을 읽어요</div>
+   <p>성분·용량·먹는 법이 <b>이미지 한 장 안에만</b> 있으면 손님 눈에는 보여도, 검색엔진과 AI는 놓치기 쉬워요.</p>
+  </div>
+  <div>
+   <div class="hbar"><span>A. 통이미지형</span><span class="track"><i style="width:0"></i></span><span class="num bad">0/5</span></div>
+   <div class="hbar"><span>B. 이미지+글</span><span class="track"><i style="width:100%"></i></span><span class="num good">5/5</span></div>
+   <p class="sub" style="margin:0 0 10px">같은 상품, 같은 디자인일 때 AI가 답할 수 있는 손님 질문 수 (가상 예시)</p>
+   <button class="go ink" data-goto="mock" style="width:100%">📱 두 상세페이지 직접 비교해 보기 →</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>한 표로 비교하기 <span class="lv base">기초</span></h2>
+  <div class="tbl"><table class="cmp">
+   <thead><tr><th></th><th class="s">🔍 SEO</th><th class="a">💬 AEO</th><th class="g">🤖 GEO</th></tr></thead>
+   <tbody>
+    <tr><td class="rowh">🙋 손님이 하는 것</td><td>검색어(<b>단어</b>)를 입력해요</td><td><b>질문</b>(문장)을 해요</td><td>조건을 말하고 <b>추천</b>을 받아요</td></tr>
+    <tr><td class="rowh">👀 보이는 곳</td><td>검색 결과 목록</td><td>검색 결과 위 답 상자, AI의 짧은 답</td><td>AI가 글로 쓴 답변 속</td></tr>
+    <tr><td class="rowh">🎯 바라는 것</td><td><b>상위에 보이고 클릭</b>되기</td><td><b>정확한 답</b>으로 뽑히기</td><td><b>추천 목록</b>에 들고 출처로 걸리기</td></tr>
+    <tr><td class="rowh">🧰 가장 중요한 준비</td><td>검색용 제목·설명, 검색 노출 설정</td><td>손님 질문과 답을 글로 적기</td><td>정확한 상품·브랜드 정보를 글로, 후기</td></tr>
+    <tr><td class="rowh">📏 확인하는 법</td><td>구글 서치 콘솔, 네이버 서치어드바이저</td><td>그 질문을 직접 검색해 보기</td><td>AI에게 직접 물어보고 날짜와 함께 기록</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+
+ <div class="card">
+  <h2>셋은 어떤 관계예요?</h2>
+  <div class="rel">
+   <div class="p s">SEO<small>검색 결과에 보이게</small></div>
+   <div class="p a">AEO<small>질문의 답이 되게</small></div>
+   <div class="p g">GEO<small>AI 추천·인용되게</small></div>
+  </div>
+  <p class="base">정확하고, 글로 적힌 쇼핑몰 정보<small>셋 모두 이 바닥 위에 서 있어요</small></p>
+  <div class="note" style="margin-top:14px">셋은 서로 겹쳐요. 다만 <b>SEO를 끝내면 AEO, GEO가 저절로 따라오는 순서는 아니에요.</b> 상품명·설명·브랜드 정보를 정확하게 정리하는 일이 셋 모두의 바탕이 돼요.</div>
+ </div>
+
+ <div class="card">
+  <h2>누가 무엇을 하나요?</h2>
+  <div class="two">
+   <div class="box pro">
+    <h3>🛠 카페24 PRO가 해 드리는 것</h3>
+    <ul class="dots">
+     <li>쇼핑몰 검색용 제목·설명 정리 <span class="sub">(비어 있거나 기본값일 때)</span></li>
+     <li>상품별 검색용 제목·설명·이미지 설명 작성 <span class="sub">(적용 조건에 맞는 상품)</span></li>
+     <li>사이트맵·검색로봇 규칙(robots.txt) 정비</li>
+     <li>AI가 알아보기 쉬운 상품·브랜드 이름표(구조화 데이터) 적용</li>
+     <li>AI용 쇼핑몰 안내 문서(llms.txt) 만들기 지원</li>
+    </ul>
+    <p class="sub">쇼핑몰 상태와 적용 조건에 따라 진행돼요. 모든 쇼핑몰에 모든 작업이 들어가는 것은 아니에요.</p>
+   </div>
+   <div class="box me">
+    <h3>🙋 대표님이 준비해 주실 것</h3>
+    <ul class="dots">
+     <li>상품 정보(성분·용량·크기·사용법·보관법)를 <b>글로</b> 정확하게</li>
+     <li>배송·교환·반품 안내를 알기 쉽게</li>
+     <li>손님이 자주 묻는 질문과 정확한 답</li>
+     <li>실제 구매 후기와 평점 쌓기</li>
+     <li>회사 소개·브랜드 이야기·공식 SNS를 실제와 맞게</li>
+    </ul>
+    <p class="sub">코드나 기술 이름은 몰라도 괜찮아요. <b>실제 정보를 정확하게</b> 적어 주시는 게 가장 중요해요.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>오늘 바로 해 볼 3가지 <span class="lv base">5분</span></h2>
+  <div class="prog"><span class="ptrack"><i></i></span><span><b>0</b> / 3 완료 · 해 본 항목을 눌러 체크해 보세요</span></div>
+  <ul class="check">
+   <li><b>시크릿 창에서 대표 상품 열어 보기</b><span class="sub">로그인하지 않아도 상품명과 설명이 보여야 검색엔진과 AI도 볼 수 있어요.</span></li>
+   <li><b>상세페이지 글자를 마우스로 끌어 보기</b><span class="sub">단백질 함량, 사용법 같은 글자가 <b>선택되지 않으면 이미지</b>예요. 중요한 정보가 이미지에만 있는지 바로 알 수 있어요.</span></li>
+   <li><b>AI에게 손님처럼 물어보고 기록하기</b><span class="sub">"○○ 추천해 줘"처럼 물어보고 우리 쇼핑몰이 나오는지, 정보가 맞는지 날짜와 함께 적어 두세요. → <a href="#geo" data-goto="geo">기록하는 법 보기</a></span></li>
+  </ul>
+ </div>
+</section>
+
+<!-- ═════════════ SEO ═════════════ -->
+<section class="panel" id="p-seo" hidden>
+ <div class="card" style="border-top:5px solid var(--seo)">
+  <h2><span class="t-seo">SEO</span> 검색엔진 최적화 <span class="lv base">기초</span></h2>
+  <p style="font-size:18px"><b>구글·네이버 같은 검색 서비스가 우리 쇼핑몰과 상품 정보를 <span class="mark">잘 읽고 이해하도록</span> 정리하는 일</b>이에요.</p>
+  <div class="sum3">
+   <div><span class="si">🙋</span><small>손님은</small>검색창에 <b>단어</b>로 "저당 단백질 쉐이크"</div>
+   <div><span class="si">👀</span><small>보이는 곳</small>구글·네이버 <b>검색 결과 목록</b></div>
+   <div><span class="si">✅</span><small>먼저 할 일</small>상품마다 <b>검색용 제목·설명</b> 채우기</div>
+  </div>
+  <p class="sub">Search Engine Optimization의 줄임말이에요. 손님이 검색어를 넣었을 때 우리 상품이 결과 목록에 잘 보이고, 눌러서 들어오게 하는 게 목표예요.</p>
+  <h3>검색 결과에 나오기까지 3단계</h3>
+  <div class="flow s">
+   <div class="st"><span class="n">1</span><b>방문해서 읽어요</b>검색로봇이 쇼핑몰 페이지를 가져가요. <span class="sub">(수집)</span></div>
+   <div class="st"><span class="n">2</span><b>정리해서 저장해요</b>검색 결과에 쓸 수 있게 내용을 저장해요. <span class="sub">(색인)</span></div>
+   <div class="st"><span class="n">3</span><b>검색어에 맞춰 보여 줘요</b>손님이 넣은 말과 맞는 페이지를 골라 순서대로 보여 줘요.</div>
+  </div>
+  <div class="note">쇼핑몰이 <b>열리는 것</b>과 검색 결과에 <b>나오는 것</b>은 달라요. 1·2단계를 거쳐야 검색에 나올 수 있어요.</div>
+  <div class="jump"><span>바로 가기</span><button data-jump="seo-ex">🖼 예시 화면</button><button data-jump="seo-ck">☑️ 체크리스트</button><button data-jump="seo-pro">🛠 PRO가 해 주는 것</button><button data-jump="seo-deep">🎓 심화</button></div>
+ </div>
+
+ <div class="card" id="seo-ex">
+  <h2>예시 화면: 검색 결과 <span class="lv mock">가상 목업</span></h2>
+  <p>같은 상품이라도 <b>검색용 제목과 설명</b>을 어떻게 쓰느냐에 따라 손님이 받는 느낌이 달라요. 버튼을 눌러 비교해 보세요.</p>
+  <div class="mock" id="serp" data-view="before">
+   <div class="mock-top"><span>가상 화면 · 검색 결과</span>
+    <span class="seg"><button class="on" data-toggle="serp" data-val="before">고치기 전</button><button data-toggle="serp" data-val="after">고친 후</button></span></div>
+   <div class="mock-body">
+    <div class="sbar">🔍 저당 단백질 쉐이크</div>
+    <div class="r v-before">
+     <div class="u"><span class="mk">3</span>example.com › product › detail.html?product_no=123</div>
+     <div class="t"><span class="mk">1</span>예시몰</div>
+     <div class="d"><span class="mk">2</span>예시몰 쇼핑몰 | 상품 상세</div>
+    </div>
+    <div class="r v-after">
+     <div class="u"><span class="mk">3</span>example.com › product › 저당-단백질-쉐이크</div>
+     <div class="t"><span class="mk">1</span>저당 단백질 쉐이크 초코 (단백질 25g) | 예시몰</div>
+     <div class="d"><span class="mk">2</span>1회 당류 2g, 단백질 25g 초코맛 단백질 쉐이크. 먹는 법과 보관법, 배송 조건을 확인하세요.</div>
+    </div>
+    <div class="r dim"><div class="u">다른쇼핑몰.com</div><div class="t">○○ 프로틴 쉐이크 | 다른 쇼핑몰</div><div class="d">…</div></div>
+    <div class="legend">
+     <div><span class="mk">1</span><b>제목</b> ← 상품마다 넣는 <b>브라우저 타이틀(Title)</b></div>
+     <div><span class="mk">2</span><b>설명</b> ← 상품마다 넣는 <b>메타태그2(Description)</b></div>
+     <div><span class="mk">3</span><b>주소</b> ← 상품 페이지 주소</div>
+     <div class="v-before" style="color:#c62828;margin-top:6px">고치기 전: 쇼핑몰 이름만 있어서 무슨 상품인지 알 수 없어요.</div>
+     <div class="v-after" style="color:#1b7f3b;margin-top:6px">고친 후: 무슨 상품인지, 손님이 궁금한 숫자가 제목·설명에 바로 보여요.</div>
+    </div>
+   </div>
+  </div>
+  <div class="note key">제목 공식 하나만 기억하세요 → <b>상품 이름 + 특징(맛·용량·함량) | 쇼핑몰 이름</b><br><span class="sub">손님이 검색할 말(단백질 쉐이크, 저당)이 앞쪽에 오게 해요.</span></div>
+  <p class="sub">검색 서비스가 제목·설명을 바꿔서 보여 줄 때도 있어요. 그래도 실제 상품 내용과 맞게 적어 두는 게 기본이에요.</p>
+ </div>
+
+ <div class="card" id="seo-ck">
+  <h2>대표님 체크리스트 <span class="lv base">기초</span></h2>
+  <div class="prog"><span class="ptrack"><i></i></span><span><b>0</b> / 6 완료 · 확인한 항목을 눌러 체크해 보세요</span></div>
+  <ul class="check">
+   <li><b>검색에 보여 줄 상품이 "노출함"인가요? <span class="pri">⭐ 먼저</span></b>
+    <span class="path">상품 › 상품목록 › 상품 수정 › 검색엔진 최적화(SEO) › <b>검색 엔진 노출 설정</b></span>
+    <span class="sub">증정품·추가옵션용 상품처럼 검색에서 뺄 상품만 "노출안함"으로 두세요. 바꾼 뒤 화면 아래 "상품수정"을 눌러 저장해요.</span></li>
+   <li><b>대표 상품의 검색용 제목·설명이 상품마다 다른가요? <span class="pri">⭐ 먼저</span></b>
+    <span class="path">같은 화면 › <b>브라우저 타이틀(Title)</b> · <b>메타태그2(Description)</b></span>
+    <span class="sub">여러 상품이 모두 같거나 비어 있다면 손볼 곳이에요.</span></li>
+   <li><b>상품 이미지에 설명(Alt)이 있나요?</b>
+    <span class="path">같은 화면 › <b>상품 이미지 Alt 텍스트</b></span>
+    <span class="sub">Alt는 이미지 대신 읽히는 짧은 설명이에요. "상품 이미지"처럼 똑같은 말 말고 실제 모습을 적어요.</span></li>
+   <li><b>쇼핑몰 전체 제목·설명이 무엇을 파는 곳인지 알려 주나요?</b>
+    <span class="path">쇼핑몰 설정 › 기본 설정 › 검색엔진 최적화(SEO) › <b>공통 페이지 SEO 태그</b></span>
+    <span class="sub">행사 문구보다 브랜드와 대표 상품을 설명하는 문장이 오래 가요.</span></li>
+   <li><b>사이트맵이 "사용함"인가요?</b>
+    <span class="path">검색엔진 최적화(SEO) › 고급설정 › <b>사이트맵 및 RSS 피드</b></span>
+    <span class="sub">처음에는 "사용안함"으로 되어 있어요. 켜면 첫 파일은 다음 날 새벽에 만들어질 수 있어요.</span></li>
+   <li><b>구글·네이버에 쇼핑몰을 등록했나요?</b> <span class="lv">선택</span>
+    <span class="path">검색엔진 최적화(SEO) › 기본설정 › <b>검색엔진 서비스 연결</b></span>
+    <span class="sub">구글 서치 콘솔, 네이버 서치어드바이저의 소유 확인 태그를 넣는 곳이에요. 등록하면 검색 상태와 성과를 볼 수 있어요.</span></li>
+  </ul>
+ </div>
+
+ <div class="card" id="seo-pro">
+  <h2>🛠 카페24 PRO가 해 드리는 SEO</h2>
+  <div class="tbl"><table>
+   <thead><tr><th>작업</th><th>하는 일</th><th>언제</th></tr></thead>
+   <tbody>
+    <tr><td class="rowh">사이트 SEO</td><td>쇼핑몰 검색용 제목·설명, 사이트맵, 검색로봇 규칙 정비</td><td>값이 비어 있거나 기본값일 때</td></tr>
+    <tr><td class="rowh">상품 SEO</td><td>상품별 검색용 제목·설명·이미지 설명 작성</td><td>신청 때 한 번(최대 1,000개), 이후 신상품은 매주 월요일</td></tr>
+    <tr><td class="rowh">게시판 SEO</td><td>게시판 내용에 맞는 제목·설명·키워드 정리</td><td>처음 한 번, 이후 매월 1일 점검</td></tr>
+    <tr><td class="rowh">공유 이미지·파비콘</td><td>링크 공유 때 보이는 이미지, 브라우저 탭 아이콘 만들기</td><td>설정되어 있지 않을 때</td></tr>
+    <tr><td class="rowh">상품별 개선 제안</td><td>제목·설명이 비었거나 특징이 약하면 새 문구 제안</td><td>주 1회 · <span class="path" style="font-size:12px">카페24 PRO › 비즈니스 인사이트 › 제안 검토</span></td></tr>
+   </tbody>
+  </table></div>
+  <p class="sub">대표님이 직접 입력해 둔 값은 바꾸지 않아요. 설정을 마쳤다고 특정 검색어 첫 페이지 노출이 보장되지는 않아요.</p>
+ </div>
+
+ <div class="card" id="seo-deep">
+  <div class="deepbar"><h2 style="margin:0">🎓 더 깊게 알아보기 <span class="lv deep">심화</span></h2><button class="btn-s" data-openall="p-seo">모두 펼치기</button></div>
+  <details class="deep"><summary><span class="lv deep">심화</span> robots.txt(검색로봇 규칙)가 뭐예요?</summary><div>
+   <p>검색로봇에게 <b>어디는 들어와도 되고 어디는 안 되는지</b> 알려 주는 규칙 파일이에요.</p>
+   <span class="path">검색엔진 최적화(SEO) › 고급설정 › <b>검색로봇 접근 제어</b> › PC 쇼핑몰 · 모바일 쇼핑몰 탭</span>
+   <pre class="code">User-agent: *
+Disallow: /</pre>
+   <div class="note warn">위 두 줄은 <b>모든 검색로봇에게 사이트 전체를 오지 말라</b>고 알리는 규칙이에요. 이런 줄이 있다면 꼭 확인해 주세요. 무슨 뜻인지 모르겠으면 지우지 말고 고객센터에 물어보세요.</div>
+   <p class="sub">PC와 모바일 탭에 규칙이 따로 있어요. 둘 다 확인해요.</p>
+  </div></details>
+  <details class="deep"><summary><span class="lv deep">심화</span> 사이트맵은 뭐예요?</summary><div>
+   <p>검색 서비스에 건네는 <b>우리 쇼핑몰 페이지 목록</b>이에요. 켜 두면 검색로봇이 새 상품을 찾기 쉬워져요.</p>
+   <p>켠 뒤에는 쇼핑몰 주소 뒤에 <code>/sitemap.xml</code>을 붙여 열어 보세요. 조건에 맞는 상품만 담겨요.</p>
+  </div></details>
+  <details class="deep"><summary><span class="lv deep">심화</span> 상품이 많으면 제목을 한 번에 정할 수 있나요?</summary><div>
+   <p>네. 상품명·쇼핑몰명 같은 <b>변수</b>로 규칙을 정할 수 있어요.</p>
+   <span class="path">검색엔진 최적화(SEO) › SEO 태그 변수 활용 › 주요 페이지 SEO 태그 설정 › <b>상품상세 설정</b></span>
+   <pre class="code">[PRODUCT_NAME] - [MALL_NAME]
+→ 저당 단백질 쉐이크 초코 - 예시몰</pre>
+   <p class="sub">오른쪽 미리보기에서 실제 값으로 바뀌는지 확인해요. 대표 상품은 따로 손으로 다듬는 게 더 좋아요.</p>
+  </div></details>
+  <details class="deep"><summary><span class="lv deep">심화</span> 효과는 어떻게 확인해요?</summary><div>
+   <p><b>설정이 들어갔는지</b>와 <b>검색 성과가 달라졌는지</b>는 따로 봐요.</p>
+   <ul class="dots">
+    <li>설정 확인: 관리자 화면의 각 칸에 값이 들어 있는지, 공개 상품 페이지의 브라우저 탭 제목이 바뀌었는지</li>
+    <li>성과 확인: 구글 서치 콘솔에서 <b>노출수</b>(검색 결과에 보인 횟수), <b>클릭수</b>, <b>평균 게재순위</b></li>
+   </ul>
+   <p class="sub">검색 반영에는 시간이 걸려요. 바꾼 날짜를 적어 두고 몇 주 단위로 비교하는 게 좋아요.</p>
+  </div></details>
+ </div>
+</section>
+
+<!-- ═════════════ AEO ═════════════ -->
+<section class="panel" id="p-aeo" hidden>
+ <div class="card" style="border-top:5px solid var(--aeo)">
+  <h2><span class="t-aeo">AEO</span> 답변 엔진 최적화 <span class="lv base">기초</span></h2>
+  <p style="font-size:18px"><b>손님이 질문했을 때 검색 서비스나 AI가 우리 쇼핑몰 정보를 정확히 이해하고 <span class="mark">답에 쓸 수 있게</span> 정리하는 일</b>이에요.</p>
+  <div class="sum3">
+   <div><span class="si">🙋</span><small>손님은</small><b>문장</b>으로 질문 "한 통으로 몇 번 먹어요?"</div>
+   <div><span class="si">👀</span><small>보이는 곳</small>검색 결과 위 <b>답 상자</b>, AI의 짧은 답</div>
+   <div><span class="si">✅</span><small>먼저 할 일</small><b>자주 묻는 질문과 답</b>을 상세페이지에 글로</div>
+  </div>
+  <p class="sub">Answer Engine Optimization의 줄임말이에요. 검색 결과 맨 위에 짧게 나오는 답, AI가 바로 내놓는 짧은 답 같은 자리를 생각하시면 돼요.</p>
+  <div class="two" style="margin-top:12px">
+   <div class="box"><h3 class="t-seo">SEO는 "단어"를 봐요</h3><p>저당 단백질 쉐이크</p></div>
+   <div class="box" style="border-color:var(--aeo)"><h3 class="t-aeo">AEO는 "질문"을 봐요</h3><p>단백질 쉐이크 한 통으로 몇 번 먹어요?</p></div>
+  </div>
+  <p style="margin-top:12px">질문에 대한 답이 <b>우리 페이지에 글로 분명하게</b> 적혀 있어야 답으로 쓰일 수 있어요.</p>
+  <div class="jump"><span>바로 가기</span><button data-jump="aeo-ex">🖼 예시 화면</button><button data-jump="aeo-how">✍️ 답 쓰는 법</button><button data-jump="aeo-ck">☑️ 체크리스트</button><button data-jump="aeo-deep">🎓 심화</button></div>
+ </div>
+
+ <div class="card" id="aeo-ex">
+  <h2>예시 화면: 질문에 바로 나온 답 <span class="lv mock">가상 목업</span></h2>
+  <div class="mock">
+   <div class="mock-top"><span>가상 화면 · 질문 검색</span></div>
+   <div class="mock-body">
+    <div class="sbar">🔍 단백질 쉐이크 한 통으로 몇 번 먹어요?</div>
+    <div class="ansbox">
+     <div class="big">한 통(750g)으로 25번 드실 수 있어요.</div>
+     <div>1회 30g(1스쿱)씩 물이나 우유 250ml에 넣고 흔들어 드시면 돼요.</div>
+     <div class="src">출처: 예시몰 › 저당 단백질 쉐이크 › <b>자주 묻는 질문</b></div>
+    </div>
+    <div class="r dim"><div class="u">다른쇼핑몰.com</div><div class="t">프로틴 쉐이크 고르는 법 | 다른 쇼핑몰</div><div class="d">…</div></div>
+    <div class="legend">이 답은 상세페이지에 <b>글로 적어 둔 질문과 답</b>에서 나왔어요. 같은 내용이 이미지 안에만 있었다면 답으로 쓰이기 어려웠을 거예요.</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="card" id="aeo-how">
+  <h2>✍️ 답은 이렇게 써요 <span class="lv base">기초</span></h2>
+  <div class="ba">
+   <div class="bad"><span class="tag">아쉬운 예</span>맛있고 간편한 단백질 쉐이크! 지금 바로 만나 보세요 ♥<br><span class="sub">→ 손님 질문에 대한 답이 없어요.</span></div>
+   <div class="good"><span class="tag">좋은 예</span><b>Q. 한 통으로 몇 번 먹을 수 있나요?</b><br>A. 한 통 750g으로 25번 드실 수 있어요. 1회 30g씩 드시면 돼요.<br><span class="sub">→ 질문 그대로, 첫 문장에 답, 숫자는 정확하게.</span></div>
+  </div>
+  <h3>답 쓰는 공식 4줄</h3>
+  <ol class="steps">
+   <li><b>질문은 손님 말 그대로</b> 제목으로 써요. ("보관은 어떻게 해요?")</li>
+   <li><b>첫 문장에 결론</b>을 써요. ("서늘하고 그늘진 곳에 두세요.")</li>
+   <li><b>숫자와 조건은 구체적으로</b> 써요. (용량, 횟수, 기간)</li>
+   <li>필요하면 <b>관련 상품·안내 페이지 링크</b>를 붙여요.</li>
+  </ol>
+  <h3>손님 질문은 어디서 찾아요?</h3>
+  <p>상품 문의 게시판, 채팅 상담, 후기, 전화 문의에서 <b>자주 반복되는 질문 5~10개</b>를 모아 보세요. 검색창 자동완성에 뜨는 말도 좋은 힌트예요.</p>
+ </div>
+
+ <div class="card" id="aeo-ck">
+  <h2>대표님 체크리스트 <span class="lv base">기초</span></h2>
+  <div class="prog"><span class="ptrack"><i></i></span><span><b>0</b> / 4 완료 · 확인한 항목을 눌러 체크해 보세요</span></div>
+  <ul class="check">
+   <li><b>상품마다 한 줄 소개가 있나요?</b>
+    <span class="path">상품 › 상품목록 › 상품 수정 › 기본 정보 › <b>상품 요약설명</b></span>
+    <span class="sub">종류·맛·용량이 구분되는 한 줄이면 돼요.</span></li>
+   <li><b>상세페이지에 자주 묻는 질문 3~5개를 글로 적었나요? <span class="pri">⭐ 먼저</span></b>
+    <span class="path">같은 화면 › <b>상품 상세설명</b></span>
+    <span class="sub">PC와 모바일 상세를 따로 쓰신다면 둘 다 넣어 주세요.</span></li>
+   <li><b>배송·교환·고르는 법처럼 여러 상품에 걸친 질문은 공개 게시판에 정리했나요?</b>
+    <span class="path">게시판 › <b>게시판 관리</b> › 표시여부 "표시" · 읽기 권한 "비회원"</span>
+    <span class="sub">한 글에 한 주제, 본문 첫 부분에 답을 써요. 비밀글이나 읽기 권한을 막은 글은 검색에서 빠질 수 있어요.</span></li>
+   <li><b>저장한 뒤 시크릿 창에서 보이나요?</b>
+    <span class="sub">로그인하지 않은 상태에서 새 글이 실제로 보이는지 확인해요.</span></li>
+  </ul>
+  <div class="box pro" style="margin-top:12px"><b>🛠 카페24 PRO가 해 드리는 것</b> — 이미 등록된 상품·브랜드·판매 조건 정보에 AI가 알아보기 쉬운 이름표(구조화 데이터)를 붙여요. 자주 묻는 질문용 이름표는 <b>제공 예정</b>이에요.</div>
+ </div>
+
+ <div class="card" id="aeo-deep">
+  <div class="deepbar"><h2 style="margin:0">🎓 더 깊게 알아보기 <span class="lv deep">심화</span></h2><button class="btn-s" data-openall="p-aeo">모두 펼치기</button></div>
+  <details class="deep"><summary><span class="lv deep">심화</span> 구조화 데이터(정보 이름표)가 뭐예요?</summary><div>
+   <p>사람은 "예시몰 / 저당 단백질 쉐이크 / 32,000원"을 보면 바로 알지만, 기계는 어느 것이 브랜드이고 어느 것이 가격인지 헷갈릴 수 있어요. 그래서 정보마다 이름표를 붙여 전달해요.</p>
+   <pre class="code">브랜드:  예시몰
+상품명:  저당 단백질 쉐이크 초코
+가격:    32,000원
+재고:    있음
+평점:    4.8 (후기 312개)</pre>
+   <p>카페24 PRO는 <b>쇼핑몰에 실제로 등록된 정보</b>로 이 이름표를 만들어요. 대표님이 코드를 넣을 필요는 없어요.</p>
+   <p><b>확인하고 싶다면</b>: Schema Markup Validator(구조화 데이터 검사 도구)에 상품 주소를 넣으면 이름표가 보이는지, 오류가 있는지 볼 수 있어요. 결과의 상품명·가격·평점이 실제 화면과 같은지도 같이 보세요.</p>
+   <p class="sub">검사 도구에서 오류가 없다는 건 "형식이 맞다"는 뜻이에요. AI가 실제로 답에 쓴다는 확인은 아니에요.</p>
+  </div></details>
+  <details class="deep"><summary><span class="lv deep">심화</span> 답 상자에 우리 글이 안 나오면 실패인가요?</summary><div>
+   <p>아니에요. 어떤 페이지를 답으로 쓸지는 <b>각 검색·AI 서비스가 정해요.</b> 우리가 할 수 있는 건 정확한 답을 찾기 쉬운 모양으로 적어 두는 것까지예요. 같은 질문을 몇 주 간격으로 다시 검색해 보면서 바뀌는지 보세요.</p>
+  </div></details>
+  <details class="deep"><summary><span class="lv deep">심화</span> 답을 쓸 때 조심할 점</summary><div>
+   <ul class="dots">
+    <li><b>지어내지 않기</b>: 확인하지 않은 효과나 특징을 만들어 적지 않아요. 상품에 맞는 정확한 내용이 먼저예요.</li>
+    <li><b>식품·화장품은 표현 기준 확인</b>: 효능·효과 표현은 관련 법 기준이 있어요. 광고 문구를 답에 그대로 옮기기 전에 한 번 더 봐 주세요.</li>
+    <li><b>바뀌면 같이 고치기</b>: 용량·가격·배송 조건이 바뀌면 답도 같이 고쳐요. 틀린 답이 남아 있으면 AI도 틀린 정보를 전할 수 있어요.</li>
+   </ul>
+  </div></details>
+ </div>
+</section>
+
+<!-- ═════════════ GEO ═════════════ -->
+<section class="panel" id="p-geo" hidden>
+ <div class="card" style="border-top:5px solid var(--geo)">
+  <h2><span class="t-geo">GEO</span> 생성형 엔진 최적화 <span class="lv base">기초</span></h2>
+  <p style="font-size:18px"><b>챗GPT·제미나이 같은 생성형 AI가 답을 글로 만들 때 우리 쇼핑몰과 상품을 <span class="mark">소개·추천하고 출처로 연결</span>하도록 준비하는 일</b>이에요.</p>
+  <div class="sum3">
+   <div><span class="si">🙋</span><small>손님은</small>조건을 말하고 <b>추천</b> 요청 "당 적은 쉐이크 추천해 줘"</div>
+   <div><span class="si">👀</span><small>보이는 곳</small>챗GPT·제미나이 같은 <b>AI의 답변 속</b></div>
+   <div><span class="si">✅</span><small>먼저 할 일</small>성분·용량·사용법을 <b>숫자와 글로</b></div>
+  </div>
+  <p class="sub">Generative Engine Optimization의 줄임말이에요. AEO가 "질문 하나에 정확한 답"이라면, GEO는 AI가 <b>여러 곳을 읽고 비교해서 추천하는 답</b> 안에 우리가 들어가는 것에 가까워요. 둘은 많이 겹쳐요.</p>
+  <h3>AI가 답을 만드는 과정</h3>
+  <div class="flow g">
+   <div class="st"><span class="n">1</span><b>질문을 받아요</b>"당 적은 단백질 쉐이크 추천해 줘"</div>
+   <div class="st"><span class="n">2</span><b>관련 페이지를 찾아요</b>웹 검색을 쓰는 AI는 여러 쇼핑몰·글을 찾아요.</div>
+   <div class="st hl"><span class="n">3</span><b>페이지의 글을 읽어요</b>⚠️ 이미지 속 글자는 이 단계에서 빠지기 쉬워요.</div>
+   <div class="st"><span class="n">4</span><b>비교해서 답을 써요</b>조건(당·단백질)에 맞는 상품을 골라요.</div>
+   <div class="st"><span class="n">5</span><b>출처를 붙여요</b>손님이 눌러서 들어오는 길이 돼요.</div>
+  </div>
+  <div class="jump"><span>바로 가기</span><button data-jump="geo-ex">🖼 예시 화면</button><button data-jump="geo-ck">☑️ 체크리스트</button><button data-jump="geo-pro">🛠 PRO가 해 주는 것</button><button data-jump="geo-log">📝 확인·기록하는 법</button><button data-jump="geo-deep">🎓 심화</button></div>
+ </div>
+
+ <div class="card" id="geo-ex">
+  <h2>예시 화면: AI의 추천 답변 <span class="lv mock">가상 목업</span></h2>
+  <div class="mock">
+   <div class="mock-top"><span>가상 화면 · AI 채팅</span></div>
+   <div class="mock-body chat">
+    <div class="bub-me">다이어트 중인데 당 적은 단백질 쉐이크 추천해 줘. 우유에 타 먹을 거야.</div>
+    <div class="bub-ai">
+     당 함량이 낮고 우유에 타기 좋은 단백질 쉐이크를 골라 봤어요.
+     <ol>
+      <li><b>예시몰 저당 단백질 쉐이크(초코)</b> — 1회(30g) <span class="hlw">당류 2g, 단백질 25g</span>이에요. 물이나 우유 250ml에 타서 마시면 되고, <span class="hlw">한 통으로 25회</span> 먹을 수 있어요. <span class="cite">1</span></li>
+      <li><b>○○ 프로틴 쉐이크</b> — … <span class="cite">2</span></li>
+      <li><b>△△ 단백질 음료</b> — … <span class="cite">3</span></li>
+     </ol>
+     고를 때는 1회 당류와 단백질 양을 보고, 우유에 타면 열량이 늘어난다는 점도 같이 생각해 보세요.
+     <div class="srcs"><span class="me">1 example.com › 저당 단백질 쉐이크</span><span>2 다른쇼핑몰.com</span><span>3 블로그 글</span></div>
+    </div>
+    <div class="legend" style="margin-top:12px">
+     <div>🟨 노란 숫자는 AI가 상세페이지의 <b>글</b>에서 가져온 정보예요. 이미지 안에만 있었다면 이 답에 들어가지 못했을 수 있어요.</div>
+     <div><span class="cite">1</span> 출처 링크는 손님이 눌러서 우리 쇼핑몰로 들어오는 길이에요.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="card" id="geo-ck">
+  <h2>대표님 체크리스트 <span class="lv base">기초</span></h2>
+  <div class="prog"><span class="ptrack"><i></i></span><span><b>0</b> / 6 완료 · 확인한 항목을 눌러 체크해 보세요</span></div>
+  <ul class="check">
+   <li><b>핵심 정보를 글로 적었나요? <span class="pri">⭐ 먼저</span></b><span class="sub">성분·용량·크기·사용법·보관법이 상세 이미지 안에만 있지 않게 해요. → <a href="#mock" data-goto="mock">상세페이지 예시 보기</a></span></li>
+   <li><b>"듬뿍"보다 숫자로 적었나요? <span class="pri">⭐ 먼저</span></b><span class="sub">"단백질 듬뿍"보다 "단백질 25g"이 AI가 비교·인용하기 쉬워요. 인증·시험 결과는 실제로 있는 것만 적어요.</span></li>
+   <li><b>브랜드 정보가 실제와 맞나요?</b><span class="sub">회사 소개, 브랜드 이야기, 로고, 공식 SNS를 최신으로 맞춰요.</span></li>
+   <li><b>후기와 평점이 쌓이고 있나요?</b><span class="sub">실제 구매 후기와 평점은 AI가 상품을 판단하는 재료가 돼요.</span></li>
+   <li><b>쇼핑몰 밖 정보도 같은가요?</b><span class="sub">오픈마켓·SNS·블로그의 용량이나 가격이 자사몰과 다르면 AI가 헷갈릴 수 있어요.</span></li>
+   <li><b>검색로봇 규칙이 AI 검색 로봇을 막고 있지 않나요?</b><span class="sub">막혀 있으면 답변에 쓰이기 어려워요. → SEO 탭 심화의 robots.txt 설명 참고</span></li>
+  </ul>
+ </div>
+
+ <div class="card" id="geo-pro">
+  <h2>🛠 카페24 PRO가 해 드리는 GEO</h2>
+  <p>이미 등록된 정보로 <b>AI가 알아보기 쉬운 이름표(구조화 데이터)</b>를 붙이고, <b>AI용 쇼핑몰 안내 문서(llms.txt)</b> 만들기를 도와요.</p>
+  <div class="tbl"><table>
+   <thead><tr><th>이름표</th><th>쓰는 정보</th><th>상태</th></tr></thead>
+   <tbody>
+    <tr><td class="rowh">브랜드 정보</td><td>쇼핑몰명·로고·회사 소개·SNS 계정</td><td>적용</td></tr>
+    <tr><td class="rowh">사이트 정보</td><td>쇼핑몰 주소·쇼핑몰명</td><td>적용</td></tr>
+    <tr><td class="rowh">상품 정보</td><td>상품명·이미지·상세 설명·상품코드</td><td>적용</td></tr>
+    <tr><td class="rowh">판매 조건</td><td>판매가·재고 상태·배송·반품 정책</td><td>적용</td></tr>
+    <tr><td class="rowh">평점 정보</td><td>실제 등록된 후기와 별점</td><td>적용</td></tr>
+    <tr><td class="rowh">카테고리 경로 · 상품 목록 · 자주 묻는 질문</td><td>상품 분류 구조, 분류별 진열 상품, 질문과 답</td><td>제공 예정</td></tr>
+   </tbody>
+  </table></div>
+  <p class="sub">각 항목은 해당 정보가 있고 적용 조건에 맞을 때 만들어져요.</p>
+  <div class="note warn"><b>AI 답변 노출은 보장되지 않아요.</b> 정보를 정리하고 적용 상태를 확인하는 것까지가 준비이고, 실제 답변에 쓸지는 각 검색·AI 서비스가 정해요.</div>
+ </div>
+
+ <div class="card" id="geo-log">
+  <h2>📝 우리 쇼핑몰이 AI에 나오는지 확인하는 법 <span class="lv base">기초</span></h2>
+  <p>손님이 할 법한 질문을 AI에 <b>두 가지 방식</b>으로 물어보세요.</p>
+  <div class="two">
+   <div class="box"><h3>① 조건만 넣어 묻기</h3><p>"당 적은 단백질 쉐이크 추천해 줘"</p><p class="sub">→ 우리 상품이 추천 후보에 드는지</p></div>
+   <div class="box"><h3>② 쇼핑몰 이름 넣어 묻기</h3><p>"예시몰 단백질 쉐이크 단백질 몇 g이야?"</p><p class="sub">→ AI가 우리 정보를 정확히 알고 있는지</p></div>
+  </div>
+  <h3>기록표 (매달 같은 질문으로)</h3>
+  <div class="tbl"><table>
+   <thead><tr><th>날짜</th><th>AI 서비스</th><th>질문</th><th>우리 쇼핑몰 나왔나</th><th>정보가 맞나</th><th>출처 링크</th></tr></thead>
+   <tbody>
+    <tr><td>12/22</td><td>예) 챗GPT</td><td>당 적은 단백질 쉐이크 추천해 줘</td><td>❌ 안 나옴</td><td>–</td><td>–</td></tr>
+    <tr><td>1/22</td><td>예) 챗GPT</td><td>당 적은 단백질 쉐이크 추천해 줘</td><td>✅ 2번째</td><td>✅ 당류 2g 맞음</td><td>상품 페이지</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+   </tbody>
+  </table></div>
+  <p class="sub">AI 답변은 물을 때마다 조금씩 달라요. 출처 링크 없이 쓴 답만 보고 판단하기는 어려우니, 서비스·질문·날짜를 같이 적어 두고 바꾸기 전후를 비교해요. 위 표의 숫자는 예시예요.</p>
+ </div>
+
+ <div class="card" id="geo-deep">
+  <div class="deepbar"><h2 style="margin:0">🎓 더 깊게 알아보기 <span class="lv deep">심화</span></h2><button class="btn-s" data-openall="p-geo">모두 펼치기</button></div>
+  <details class="deep"><summary><span class="lv deep">심화</span> GEO라는 말은 어디서 나왔어요?</summary><div>
+   <p>2023년 미국 프린스턴대 등의 연구팀이 논문에서 처음 쓴 말이에요. 이 연구에서는 <b>출처를 밝히고, 통계 수치와 인용을 넣은 글</b>이 AI 답변에 더 잘 반영됐어요.</p>
+   <p>쇼핑몰에 옮기면 이렇게 돼요: "몸에 좋은 쉐이크"보다 <b>"1회 당류 2g, 단백질 25g"</b>, 그리고 실제로 받은 인증이나 시험 결과가 있다면 그 이름과 날짜.</p>
+  </div></details>
+  <details class="deep"><summary><span class="lv deep">심화</span> llms.txt는 뭐예요? 꼭 있어야 해요?</summary><div>
+   <p>AI 서비스가 읽을 수 있게 <b>쇼핑몰 기본 정보를 글로 정리한 안내 문서</b>예요. 사이트 주소, 언어, 브랜드 이야기, 주요 안내 페이지 주소가 들어가요.</p>
+   <span class="path">쇼핑몰 설정 › 기본 설정 › 검색엔진 최적화(SEO) › 고급설정 › <b>AI 크롤링 접근 설정</b> › llms.txt 내용</span>
+   <pre class="code"># 예시몰
+저당 단백질 쉐이크와 간편 식사 대용식을 판매합니다.
+- [저당 단백질 쉐이크](https://example.com/product/123)
+- [배송·교환 안내](https://example.com/delivery)</pre>
+   <div class="note warn"><b>필수 조건은 아니에요.</b> 보조 문서라서 넣는다고 특정 AI가 가져가거나 추천한다는 보장은 없어요. 구글 검색의 AI 기능도 이 파일을 쓰지 않아요. 관리자·주문·마이페이지 주소와 자주 바뀌는 가격은 빼고 적어요.</div>
+   <p class="sub">저장한 뒤 쇼핑몰 주소 끝에 <code>/llms.txt</code>를 붙여 열어 보면 확인할 수 있어요.</p>
+  </div></details>
+  <details class="deep"><summary><span class="lv deep">심화</span> AI가 이미지 속 글자는 정말 못 읽어요?</summary><div>
+   <p>요즘 AI 중에는 이미지 속 글자를 읽는 것도 있어요. 하지만 <b>늘 정확하게 읽는다고 보장할 수 없고</b>, 웹에서 페이지를 모으는 단계에서는 글 위주로 가져가는 경우가 많아요.</p>
+   <p>그래서 <b>중요한 정보는 이미지와 함께 글로도</b> 적어 두는 게 가장 안전해요. 이미지 설명(Alt)을 넣는 것도 도움이 되지만, 영양 정보표나 긴 설명을 Alt에 다 담기는 어려워요.</p>
+  </div></details>
+  <details class="deep"><summary><span class="lv deep">심화</span> AI 검색 로봇을 막으면 어떻게 돼요?</summary><div>
+   <p>AI 서비스도 웹 검색을 할 때 자기 로봇을 보내요. 예를 들어 챗GPT 검색의 <code>OAI-SearchBot</code>, 퍼플렉시티의 <code>PerplexityBot</code> 같은 이름이에요.</p>
+   <p>검색로봇 규칙에서 이 로봇들을 막으면 그 AI 답변에 우리 페이지가 쓰이기 어려워요. 공개할 상품·안내 페이지는 열어 두고, 로그인이 필요한 주문·마이페이지 화면은 원래 로봇이 볼 수 없어요.</p>
+  </div></details>
+  <details class="deep"><summary><span class="lv deep">심화</span> AI에서 들어온 손님은 어떻게 알아요?</summary><div>
+   <p>접속 통계의 유입 경로에 <code>chatgpt.com</code>, <code>perplexity.ai</code> 같은 AI 서비스 주소가 보이면 AI 답변 속 링크를 눌러 들어온 손님이에요. 아직 숫자는 작아도 늘어나는 흐름을 보는 데 도움이 돼요.</p>
+  </div></details>
+ </div>
+</section>
+
+<!-- ═════════════ 상세페이지 예시 ═════════════ -->
+<section class="panel" id="p-mock" hidden>
+ <div class="card">
+  <h2>같은 상세페이지, 두 가지 방식 <span class="lv mock">가상 목업</span></h2>
+  <p>왼쪽은 <b>이미지 한 장(통이미지)</b>으로 만든 상세페이지, 오른쪽은 <b>사진은 이미지로, 설명은 글로</b> 나눈 상세페이지예요. 손님 눈에는 비슷하지만 검색엔진과 AI가 읽는 내용은 완전히 달라요.</p>
+  <div class="note key">👆 직접 해 보세요: 두 화면에서 <b>"단백질 25g"</b> 글자를 마우스로 끌어 보세요. 왼쪽은 선택이 안 돼요. 이미지이기 때문이에요.</div>
+  <div class="mock" id="cmp" data-view="human">
+   <div class="mock-top"><span>버튼을 눌러 바꿔 보세요</span>
+    <span class="seg"><button class="on" data-toggle="cmp" data-val="human">👀 사람이 보는 화면</button><button data-toggle="cmp" data-val="ai">🤖 검색엔진·AI가 읽는 내용</button></span></div>
+   <div class="mock-body">
+    <div class="phones">
+     <div>
+      <p class="ptitle">A. 통이미지형<small>설명이 모두 이미지 안에</small></p>
+      <div class="phone"><div class="bar">example.com/product/123</div><div class="scr">
+       <div class="v-human" id="aImgs"></div>
+       <div class="v-ai aiview">
+        <p><b>검색엔진·AI가 받은 것</b></p>
+        <pre class="code">&lt;img src="detail_01.jpg"&gt;
+&lt;img src="detail_02.jpg"&gt;
+&lt;img src="detail_03.jpg"&gt;</pre>
+        <div class="empty">읽을 수 있는 글: 없음</div>
+        <p class="sub">이미지 파일 3개만 있어요. 단백질·당류·먹는 법이 어디에도 글로 없어요. 이미지 설명(Alt)까지 비어 있으면 "이미지가 있다"는 것밖에 알 수 없어요.</p>
+       </div>
+      </div></div>
+     </div>
+     <div>
+      <p class="ptitle">B. 이미지 + 글 분리형<small>사진은 이미지, 설명은 글</small></p>
+      <div class="phone"><div class="bar">example.com/product/123</div><div class="scr">
+       <div class="v-human">
+        <img id="bPhoto" alt="예시몰 저당 단백질 쉐이크 초코맛 750g 제품 사진">
+        <div class="bpage">
+         <div class="sub" style="color:#8a6a4a">하루 한 끼, 가볍고 든든하게</div>
+         <div class="h">저당 단백질 쉐이크<br>초코맛</div>
+         <div class="chips"><span>단백질 25g</span><span class="w">당류 2g</span><span class="w">한 통 25회</span></div>
+         <h4>1회(30g) 영양정보</h4>
+         <table><tbody><tr><td>열량</td><td>120kcal</td></tr><tr><td>단백질</td><td>25g</td></tr><tr><td>당류</td><td>2g</td></tr><tr><td>지방</td><td>1.5g</td></tr></tbody></table>
+         <h4>이렇게 드세요</h4>
+         <ol><li>물 또는 우유 250ml를 준비해요.</li><li>1스쿱(30g)을 넣어요.</li><li>뚜껑을 닫고 20초 흔들어요.</li></ol>
+         <h4>보관 방법</h4>
+         <p>직사광선을 피해 서늘한 곳에 두세요. 개봉 후에는 지퍼를 꼭 닫아 주세요.</p>
+         <h4>자주 묻는 질문</h4>
+         <div class="qa"><b>Q. 한 통으로 몇 번 먹나요?</b><br>A. 750g 한 통으로 25번 드실 수 있어요.</div>
+         <div class="qa"><b>Q. 우유에 타도 되나요?</b><br>A. 네. 물 대신 우유 250ml에 타셔도 돼요.</div>
+        </div>
+       </div>
+       <div class="v-ai aiview">
+        <p><b>검색엔진·AI가 읽은 글</b></p>
+        <div class="got"><b>제목</b> 저당 단백질 쉐이크 초코맛 · 하루 한 끼, 가볍고 든든하게</div>
+        <div class="got"><b>사진 설명</b> 예시몰 저당 단백질 쉐이크 초코맛 750g 제품 사진</div>
+        <div class="got"><b>영양정보(1회 30g)</b> 열량 120kcal · 단백질 25g · 당류 2g · 지방 1.5g</div>
+        <div class="got"><b>먹는 법</b> 물 또는 우유 250ml + 1스쿱(30g), 20초 흔들기</div>
+        <div class="got"><b>보관</b> 직사광선 피해 서늘한 곳, 개봉 후 지퍼 닫기</div>
+        <div class="got"><b>자주 묻는 질문</b> 한 통 25회 · 우유에 타도 됨</div>
+       </div>
+      </div></div>
+     </div>
+    </div>
+    <div class="score">
+     <div class="sc a"><div><b>A. 통이미지형</b>이 답할 수 있는 질문</div><div class="n">0 / 5</div><div class="trk"><i style="width:0"></i></div>
+      <ul><li>❌ 단백질은 몇 g이에요?</li><li>❌ 당은 얼마나 들어 있어요?</li><li>❌ 어떻게 타 먹어요?</li><li>❌ 한 통으로 몇 번 먹어요?</li><li>❌ 보관은 어떻게 해요?</li></ul></div>
+     <div class="sc b"><div><b>B. 분리형</b>이 답할 수 있는 질문</div><div class="n">5 / 5</div><div class="trk"><i style="width:100%"></i></div>
+      <ul><li>✅ 단백질은 몇 g이에요?</li><li>✅ 당은 얼마나 들어 있어요?</li><li>✅ 어떻게 타 먹어요?</li><li>✅ 한 통으로 몇 번 먹어요?</li><li>✅ 보관은 어떻게 해요?</li></ul></div>
+    </div>
+   </div>
+  </div>
+  <p class="sub">이미지는 그대로 두셔도 돼요. 사진과 디자인은 손님을 위해 살리고, <b>정보만 글로 한 번 더</b> 적는 거예요.</p>
+ </div>
+
+ <div class="card">
+  <h2>상세페이지 원본(PSD)이 있으면 왜 좋아요?</h2>
+  <p>PSD는 상세페이지를 만들 때 쓴 <b>포토샵 원본 파일</b>이에요. 이 안에는 사진과 글자가 <b>층(레이어)으로 따로</b> 들어 있어요.</p>
+  <div class="psd">
+   <div class="blk"><b>📦 PSD 원본</b><div class="layer img">🖼 사진 레이어</div><div class="layer txt">✏️ 글자 레이어 "단백질 25g"</div><div class="layer txt">✏️ 글자 레이어 "이렇게 드세요"</div><div class="layer img">🖼 배경 레이어</div></div>
+   <div class="arr">→</div>
+   <div class="blk"><b>✂️ 나누기</b>사진은 사진대로, 글자는 글자대로 꺼내요.</div>
+   <div class="arr">→</div>
+   <div class="blk"><b>📱 새 상세페이지</b><div class="layer img">🖼 사진 = 이미지</div><div class="layer txt">✏️ 설명 = 진짜 글</div><span class="sub">디자인은 거의 그대로, 검색엔진·AI도 읽을 수 있게</span></div>
+  </div>
+  <div class="two">
+   <div class="box" style="background:var(--ok-bg);border-color:#bfe5c9"><h3>✅ 원본이 있으면</h3><ul class="dots"><li>글자를 그대로 꺼내 쓰니 <b>옮겨 적다 틀릴 일이 없어요</b></li><li>색·사진·배치를 <b>거의 그대로</b> 살릴 수 있어요</li><li>작업이 <b>빨라요</b></li></ul></div>
+   <div class="box"><h3>원본이 없으면</h3><ul class="dots"><li>이미지를 보고 글자를 <b>다시 입력</b>해야 해요</li><li>시간이 더 들고, 숫자를 옮기다 틀릴 수 있어요</li><li>그래도 작업은 할 수 있어요</li></ul></div>
+  </div>
+  <div class="note"><b>어디에 있을까요?</b> 상세페이지를 만든 디자이너나 디자인 업체, 회사 공용 드라이브에 있는 경우가 많아요. PSD가 없으면 일러스트레이터(AI)나 피그마 원본도 도움이 돼요. 대표 상품 1~2개만 먼저 있어도 충분해요.</div>
+ </div>
+</section>
+
+<!-- ═════════════ 자주 묻는 질문 ═════════════ -->
+<section class="panel" id="p-faq" hidden>
+ <div class="card">
+  <h2>자주 묻는 질문</h2>
+  <details class="deep" open><summary>SEO만 잘하면 AI에도 저절로 나오나요?</summary><div>
+   <p>바탕은 같지만 저절로 이어지지는 않아요. 정확한 상품명·설명·브랜드 정보는 셋 모두에 쓰이지만, AEO·GEO는 <b>질문에 답이 되는 글</b>과 <b>비교할 수 있는 구체적인 정보</b>가 더 필요해요.</p></div></details>
+  <details class="deep"><summary>llms.txt를 넣으면 AI에 나오나요?</summary><div>
+   <p>보장되지 않아요. 쇼핑몰 정보를 정리해 주는 보조 문서예요. 구글 검색의 AI 기능은 이 파일을 쓰지 않아요. 상세페이지의 글을 채우는 게 먼저예요.</p></div></details>
+  <details class="deep"><summary>상세페이지 이미지를 다 없애야 하나요?</summary><div>
+   <p>아니에요. 사진과 디자인은 손님에게 중요해요. <b>중요한 정보만 글로도</b> 적어 주시면 돼요. → <a href="#mock" data-goto="mock">상세페이지 예시 보기</a></p></div></details>
+  <details class="deep"><summary>키워드를 많이 넣으면 더 잘 나오나요?</summary><div>
+   <p>같은 말을 억지로 반복하면 손님도 읽기 불편하고 효과도 기대하기 어려워요. 손님이 실제로 쓰는 말로, 실제 내용과 맞게 적는 게 좋아요.</p></div></details>
+  <details class="deep"><summary>효과는 언제 나와요?</summary><div>
+   <p>서비스마다 페이지를 다시 읽는 시점과 기준이 달라서 정해진 날짜는 없어요. <b>바꾼 날짜를 적어 두고</b> 검색 결과와 AI 답변을 몇 주 간격으로 비교해 보세요. → <a href="#geo" data-goto="geo">기록표 보기</a></p></div></details>
+  <details class="deep"><summary>AI 로봇을 막아야 우리 정보가 안전하지 않나요?</summary><div>
+   <p>공개해서 팔고 있는 상품 정보는 손님이 찾을 수 있어야 해요. 로봇을 막으면 AI 답변에 쓰이기 어려워요. 로그인이 필요한 주문·마이페이지 화면은 원래 로봇이 볼 수 없어요. 따로 막고 싶은 곳이 있다면 담당자와 상의해 주세요.</p></div></details>
+  <details class="deep"><summary>구글 서치 콘솔이나 네이버 서치어드바이저를 안 쓰면 AI 검색에서 빠지나요?</summary><div>
+   <p>아니에요. 두 도구는 검색 상태와 성과를 보는 <b>선택 도구</b>예요. 쓰지 않는다고 AI 검색에서 빠지지는 않아요.</p></div></details>
+ </div>
+</section>
+</main>
+
+<footer>
+ 이 문서의 쇼핑몰·상품·숫자(예시몰, 저당 단백질 쉐이크, 단백질 25g 등)는 설명을 위한 <b>가상 예시</b>예요. 화면 그림도 실제 서비스 화면과 다를 수 있어요.<br>
+ 근거: 카페24 헬프센터 「<a href="https://support.cafe24.com/hc/ko/articles/65369940798489">AI 검색 최적화(AEO·GEO): AI 답변에 쓰일 쇼핑몰 정보 정리하기</a>」(2026-12-15 수정) ·
+ 「<a href="https://support.cafe24.com/hc/ko/articles/47143574688793">검색 최적화(SEO): PRO가 해 주는 검색 노출 관리</a>」(2026-12-16 수정) ·
+ 「<a href="https://support.cafe24.com/hc/ko/articles/63179066377497">AI 검색에 우리 쇼핑몰 알리기</a>」(2026-10-13 수정)<br>
+ 정리: 카페24 PRO 전지혜 · 2026년 12월
+</footer>
+</div>
+
+<script>
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll('.tab'));
+ var panels=[].slice.call(document.querySelectorAll('.panel'));
+ function show(id,scroll){
+  if(!document.getElementById('p-'+id)) id='home';
+  tabs.forEach(function(t){var on=t.getAttribute('data-goto')===id;t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false');});
+  panels.forEach(function(p){p.hidden=(p.id!=='p-'+id);});
+  document.querySelector('header.hero').classList.toggle('compact',id!=='home');
+  if(history.replaceState) history.replaceState(null,'','#'+id);
+  if(scroll!==false) window.scrollTo(0,0);
+ }
+ document.addEventListener('click',function(e){
+  var g=e.target.closest('[data-goto]');
+  if(g){e.preventDefault();show(g.getAttribute('data-goto'));return;}
+  var t=e.target.closest('[data-toggle]');
+  if(t){var box=document.getElementById(t.getAttribute('data-toggle'));box.setAttribute('data-view',t.getAttribute('data-val'));
+   [].forEach.call(t.parentNode.querySelectorAll('button'),function(b){b.classList.toggle('on',b===t);});return;}
+  var j=e.target.closest('[data-jump]');
+  if(j){var el=document.getElementById(j.getAttribute('data-jump'));if(el) el.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  var li=e.target.closest('.check li');
+  if(li && !e.target.closest('a') && !String(window.getSelection&&window.getSelection()||'')){li.classList.toggle('done');upd(li.parentNode);return;}
+  var o=e.target.closest('[data-openall]');
+  if(o){var ds=document.querySelectorAll('#'+o.getAttribute('data-openall')+' details.deep');var anyClosed=[].some.call(ds,function(d){return !d.open;});
+   [].forEach.call(ds,function(d){d.open=anyClosed;});o.textContent=anyClosed?'모두 접기':'모두 펼치기';}
+ });
+ /* 체크리스트: 누르면 체크 · 위 막대가 찬다 */
+ function upd(ul){var p=ul.previousElementSibling;if(!p||!p.classList.contains('prog')) return;
+  var all=ul.children.length,d=ul.querySelectorAll('li.done').length;
+  p.querySelector('i').style.width=(all?d/all*100:0)+'%';p.querySelector('b').textContent=d;}
+ show((location.hash||'#home').slice(1),false);
+
+ /* 상세페이지 예시: A는 글자가 그림 안에 들어간 진짜 이미지로 만든다(드래그해도 선택 안 됨) */
+ var F='Malgun Gothic, Apple SD Gothic Neo, sans-serif';
+ function img(w,h,body){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" font-family="'+F+'">'+body+'</svg>');}
+ var bottle='<rect x="232" y="128" width="96" height="150" rx="18" fill="#6b4a32"/><rect x="246" y="106" width="68" height="30" rx="8" fill="#3b2a1a"/><rect x="242" y="176" width="76" height="54" rx="6" fill="#f4ece2"/><text x="280" y="200" font-size="12" text-anchor="middle" fill="#6b4a32" font-weight="700">PROTEIN</text><text x="280" y="218" font-size="11" text-anchor="middle" fill="#6b4a32">CHOCO 750g</text>';
+ var a1=img(360,300,'<rect width="360" height="300" fill="#f4ece2"/><text x="24" y="52" font-size="14" fill="#8a6a4a">하루 한 끼, 가볍고 든든하게</text><text x="24" y="92" font-size="28" font-weight="700" fill="#3b2a1a">저당 단백질 쉐이크</text><text x="24" y="124" font-size="20" fill="#3b2a1a">초코맛</text>'+bottle+'<circle cx="70" cy="214" r="44" fill="#e0574a"/><text x="70" y="206" font-size="13" text-anchor="middle" fill="#fff">단백질</text><text x="70" y="231" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">25g</text><circle cx="164" cy="214" r="40" fill="#fff" stroke="#d9c9b6"/><text x="164" y="208" font-size="13" text-anchor="middle" fill="#3b2a1a">당류</text><text x="164" y="230" font-size="20" font-weight="700" text-anchor="middle" fill="#3b2a1a">2g</text>');
+ var rows=[['열량','120kcal'],['단백질','25g'],['당류','2g'],['지방','1.5g']],t2='';
+ rows.forEach(function(r,i){var y=96+i*40;t2+='<line x1="30" y1="'+(y+14)+'" x2="330" y2="'+(y+14)+'" stroke="#e5d8c8"/><text x="40" y="'+y+'" font-size="17" fill="#3b2a1a">'+r[0]+'</text><text x="320" y="'+y+'" font-size="17" font-weight="700" text-anchor="end" fill="#3b2a1a">'+r[1]+'</text>';});
+ var a2=img(360,280,'<rect width="360" height="280" fill="#fffaf3"/><text x="180" y="48" font-size="20" font-weight="700" text-anchor="middle" fill="#3b2a1a">1회(30g) 영양정보</text>'+t2+'<text x="180" y="262" font-size="12" text-anchor="middle" fill="#8a6a4a">한 통 750g · 25회분</text>');
+ var a3=img(360,300,'<rect width="360" height="300" fill="#f4ece2"/><text x="180" y="46" font-size="20" font-weight="700" text-anchor="middle" fill="#3b2a1a">이렇게 드세요</text><text x="34" y="92" font-size="16" fill="#3b2a1a">① 물 또는 우유 250ml</text><text x="34" y="124" font-size="16" fill="#3b2a1a">② 1스쿱(30g) 넣기</text><text x="34" y="156" font-size="16" fill="#3b2a1a">③ 20초 흔들기</text><line x1="30" y1="184" x2="330" y2="184" stroke="#d9c9b6"/><text x="180" y="216" font-size="16" font-weight="700" text-anchor="middle" fill="#3b2a1a">보관 방법</text><text x="180" y="246" font-size="14" text-anchor="middle" fill="#3b2a1a">직사광선을 피해 서늘한 곳에</text><text x="180" y="270" font-size="14" text-anchor="middle" fill="#3b2a1a">개봉 후 지퍼를 꼭 닫아 주세요</text>');
+ var box=document.getElementById('aImgs');
+ [a1,a2,a3].forEach(function(s){var im=new Image();im.src=s;im.alt='';box.appendChild(im);});
+ document.getElementById('bPhoto').src=img(360,300,'<rect width="360" height="300" fill="#f4ece2"/><g transform="translate(-130,0)">'+bottle+'</g><circle cx="272" cy="190" r="60" fill="#e9dccb"/><circle cx="272" cy="190" r="45" fill="#7a5638"/><circle cx="258" cy="178" r="9" fill="#9b7350"/>');
+})();
+</script>
+</body>
+</html>
