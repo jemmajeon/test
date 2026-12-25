@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>함께 해 볼 일 고르기 · 카페24 PRO</title>
+<title>간단한 설문 · 카페24 PRO</title>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BSZWXLY5DE"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BSZWXLY5DE');</script>
 <style>
@@ -22,7 +22,7 @@ h2{font-size:18px;margin:0 0 4px}
 button{width:100%;margin-top:16px;background:#1b64f2;color:#fff;border:0;border-radius:10px;padding:16px;font:700 16px inherit;font-family:inherit;cursor:pointer}button:disabled{background:#8b94a3}
 #msg{color:#b42318;font-size:14px;line-height:1.6;margin:12px 0 0}
 </style></head><body><main class="wrap">
-<section class="card head"><h1 id="t">대표님, 함께 해 볼 일을 골라 주세요</h1><p id="m">깊이 고민하지 않으셔도 됩니다. 지금 드는 생각대로 눌러 주시면, 관심 있는 것부터 준비해서 안내드리겠습니다. 모르겠는 것은 비워 두셔도 됩니다.</p></section>
+<section class="card head"><h1 id="t">대표님, 간단한 설문입니다</h1><p id="m">대표님 생각을 편하게 여쭙는 설문입니다. 지금 드는 생각대로 눌러 주시고, 모르겠는 것은 비워 두셔도 됩니다. 나중에 의견이 바뀌시면 언제든 편하게 말씀해 주세요.</p></section>
 <form id="f"><section class="card"><h2>손님 데려오기</h2>
 <fieldset class="a"><legend>검색 노출 (SEO · AI 검색)</legend><p class="d">SEO/AEO · AEO/GEO</p><div class="o"><label><input type="radio" name="a0" value="1">맡기고 싶어요</label><label><input type="radio" name="a0" value="2">이야기 들어볼래요</label><label><input type="radio" name="a0" value="3">괜찮아요</label></div></fieldset>
 <fieldset class="a"><legend>SNS 운영</legend><p class="d">SNS 운영 대행</p><div class="o"><label><input type="radio" name="a1" value="1">맡기고 싶어요</label><label><input type="radio" name="a1" value="2">이야기 들어볼래요</label><label><input type="radio" name="a1" value="3">괜찮아요</label></div></fieldset>
@@ -49,7 +49,7 @@ button{width:100%;margin-top:16px;background:#1b64f2;color:#fff;border:0;border-
 <fieldset class="a"><legend>물류 · 배송</legend><p class="d">PRO풀필먼트 · 매일배송 (이용한 만큼 비용)</p><div class="o"><label><input type="radio" name="a14" value="1">맡기고 싶어요</label><label><input type="radio" name="a14" value="2">이야기 들어볼래요</label><label><input type="radio" name="a14" value="3">괜찮아요</label></div></fieldset>
 </section>
 <section class="card"><label class="ck"><input type="checkbox" id="ok"><span>고른 내용을 바탕으로 카페24 PRO의 안내와 제안을 받는 데 동의합니다.</span></label>
-<p class="n">지금 고르신다고 바로 신청되거나 비용이 생기지 않습니다. 실제 진행은 하나씩 다시 여쭙고 시작합니다.<br>고른 내용은 접수 확인을 위해 Google 애널리틱스로 전달되며, 이름과 연락처는 담지 않습니다.</p>
+<p class="n">설문일 뿐이라, 고르신다고 바로 신청되거나 비용이 생기지 않습니다. 실제 진행은 하나씩 다시 여쭙고 시작합니다.<br>고른 내용은 접수 확인을 위해 Google 애널리틱스로 전달되며, 이름과 연락처는 담지 않습니다.</p>
 <p id="msg" role="alert"></p><button id="b">보내기</button></section></form></main>
 <script>
 (function(){var $=function(i){return document.getElementById(i)},N=15,q=new URLSearchParams(location.search),tok=String(q.get('utm_content')||'');
@@ -59,7 +59,7 @@ $('f').onsubmit=function(e){e.preventDefault();var c='',i,r;for(i=0;i<N;i++){r=d
 if(!/[123]/.test(c)){$('msg').textContent='한 가지 이상 골라 주세요.';return}
 if(!$('ok').checked){$('msg').textContent='안내를 받는 데 동의해 주셔야 보낼 수 있습니다.';return}
 var b=$('b'),done=false;b.disabled=true;b.textContent='보내는 중';$('msg').textContent='';
-function ok(){if(done)return;done=true;end('잘 받았습니다. 감사합니다','고르신 내용을 보고 관심 있는 것부터 준비해서 연락드리겠습니다. 생각이 바뀌시면 메일의 버튼으로 다시 보내 주셔도 됩니다.')}
+function ok(){if(done)return;done=true;end('잘 받았습니다. 감사합니다','고르신 내용을 보고 관심 있는 것부터 준비해서 연락드리겠습니다. 나중에 의견이 바뀌시면 언제든 편하게 말씀해 주세요.')}
 function no(){if(done)return;done=true;b.disabled=false;b.textContent='다시 보내기';$('msg').textContent='전송을 확인하지 못했습니다. 다시 눌러 주시거나, 받으신 메일에 관심 있는 항목을 적어 회신해 주세요.'}
 gtag('event','coach_intent',{page_title:'코칭의향 '+tok+' '+c,event_callback:ok});setTimeout(no,5000)};
 })();</script></body></html>
